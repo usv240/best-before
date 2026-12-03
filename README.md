@@ -1,5 +1,7 @@
 # Best Before: open your cloud fridge before dinner
 
+**Demo video (61 s):** https://youtu.be/usSmzPyj7E4 | **Live:** https://best-before.amplify.app
+
 Every AWS version has a best-before date. Open your cloud fridge, see what is past its best and what it costs, and clean it before dinner.
 
 **Live app:** https://best-before.amplify.app
