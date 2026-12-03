@@ -1,0 +1,705 @@
+/* Best Before: one fridge, one label language. Light by default, mobile first. */
+
+.page {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad) 140px;
+}
+
+/* Hero: the fridge light at the top */
+.hero {
+  padding: clamp(40px, 9vw, 96px) 0 clamp(32px, 6vw, 64px);
+  box-shadow: inset 0 0 0 0 transparent;
+}
+
+.title {
+  font-size: clamp(56px, 13vw, 152px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-weight: 900;
+}
+
+.hook {
+  margin-top: 24px;
+  max-width: 34ch;
+  font-size: clamp(20px, 2.6vw, 28px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+
+.lead {
+  margin-top: 28px;
+  max-width: 60ch;
+  padding: 18px 20px;
+  background: var(--surface);
+  border-left: 6px solid var(--accent);
+  font-size: 17px;
+}
+
+.lead strong {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.leadNote {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.h2 {
+  font-size: clamp(28px, 4.4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.lede {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.hint {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+/* Buttons */
+.primary,
+.secondary {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease, opacity 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+}
+
+.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.primary:active,
+.secondary:active,
+.serviceBtn:active,
+.chip2:active,
+.trayItem:active,
+.copy:active {
+  transform: scale(0.97);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled) {
+    background: #084634;
+  }
+  .secondary:hover:not(:disabled) {
+    background: var(--shelf);
+  }
+}
+
+/* Pick mode: the shelves */
+.pick {
+  padding-top: 8px;
+}
+
+.pickHead {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+.pickHead .secondary {
+  margin-top: 16px;
+}
+
+.notice {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--surface);
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.shelves {
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .shelves {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1080px) {
+  .shelves {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.shelf {
+  background: var(--shelf);
+  padding: 16px;
+  border-bottom: 8px solid #ddd6c8;
+}
+
+.shelfName {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.services {
+  list-style: none;
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.serviceBtn {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: var(--surface);
+  border: 0;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.serviceBtn[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.serviceMeta {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 2px 4px;
+}
+
+.chip2 {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease;
+}
+
+.chip2[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* The dock: what is in the fridge, and the one action */
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 28px calc(var(--pad) * -1) 0;
+  padding: 12px var(--pad);
+  background: var(--ground);
+  box-shadow: 0 -6px 20px rgba(23, 24, 26, 0.08);
+}
+
+.dockInner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tray {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.trayEmpty {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.trayList {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+}
+
+.trayItem {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--shelf);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 140ms var(--ease-out);
+}
+
+.x {
+  font-weight: 800;
+  opacity: 0.6;
+}
+
+.dockInner .primary {
+  flex: none;
+}
+
+.error {
+  margin-top: 8px;
+  font-weight: 600;
+  color: #7a1f1f;
+}
+
+/* Results */
+.results {
+  padding-top: clamp(48px, 8vw, 96px);
+  scroll-margin-top: 16px;
+}
+
+.summary {
+  margin-top: 12px;
+  font-size: clamp(24px, 3.6vw, 36px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  margin-top: 20px;
+}
+
+.calm {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--accent-soft);
+  color: #0b3a2b;
+  max-width: 640px;
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+@starting-style {
+  .calm {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.calmTitle {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.calm:focus {
+  outline: none;
+}
+
+.fridge {
+  list-style: none;
+  margin-top: 28px;
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 760px) {
+  .fridge {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1080px) {
+  .fridge {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* The label: a Nutrition Facts panel per item */
+.label {
+  --line: var(--ink);
+  --tint: #ffffff;
+  --band-ink: var(--ink);
+  --band-bg: #ffffff;
+  --pattern: none;
+  display: grid;
+  color: var(--ink);
+  animation: drop 200ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.face {
+  grid-area: 1 / 1;
+  background: var(--tint);
+  border: 3px solid var(--line);
+  transition: opacity 220ms var(--ease-out), filter 220ms var(--ease-out), transform 220ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.swapFace {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.97);
+  filter: blur(2px);
+  align-self: start;
+}
+
+.fridge[data-cleaned="true"] .face:not(.swapFace) {
+  opacity: 0;
+  visibility: hidden;
+  filter: blur(2px);
+  transform: scale(0.98);
+}
+
+.fridge[data-cleaned="true"] .swapFace {
+  opacity: 1;
+  visibility: visible;
+  filter: none;
+  transform: none;
+}
+
+.face,
+.swapFace {
+  transition-property: opacity, filter, transform, visibility;
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--band-ink);
+  background-color: var(--band-bg);
+  background-image: var(--pattern);
+  border-bottom: 3px solid var(--line);
+}
+
+.band span {
+  background: var(--band-bg);
+  padding: 0 4px;
+}
+
+.labelBody {
+  padding: 12px 14px 14px;
+  background: #ffffff;
+}
+
+.service {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.itemName {
+  font-size: 30px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  padding-bottom: 6px;
+  border-bottom: 10px solid var(--ink);
+}
+
+.dates {
+  margin-top: 2px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.row dt,
+.rowHead {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.row dd {
+  text-align: right;
+  display: grid;
+}
+
+.date {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rel {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.event {
+  font-size: 14px;
+  color: var(--ink-2);
+  padding: 4px 0 6px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.thick {
+  height: 6px;
+  background: var(--ink);
+  margin-top: -1px;
+}
+
+.consequence {
+  padding: 8px 0;
+  font-size: 16px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.cost {
+  font-weight: 900;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip {
+  margin: 6px 0;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--shelf);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.chipHead {
+  font-weight: 800;
+}
+
+.swap {
+  font-weight: 800;
+  text-align: right;
+}
+
+.fix {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ink);
+  display: grid;
+  gap: 8px;
+}
+
+.fixLine {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  align-items: center;
+}
+
+.fixKind {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.code {
+  display: block;
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 8px 10px;
+  background: #f3f1ec;
+  overflow-x: auto;
+  white-space: pre;
+  min-width: 0;
+}
+
+.copy {
+  min-height: 40px;
+  min-width: 64px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.source {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.source a {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* States: color plus icon plus border style plus pattern, never color alone */
+.fresh {
+  --line: #0f5132;
+  --band-ink: #0f5132;
+  --band-bg: #e6f4ec;
+}
+
+.use_soon {
+  --line: #8a5a00;
+  --band-ink: #6b4500;
+  --band-bg: #fff6df;
+}
+
+.use_soon .band {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.past_best_before {
+  --line: #6b1f4a;
+  --band-ink: #5a1a3e;
+  --band-bg: #fbe9f0;
+  --pattern: repeating-linear-gradient(135deg, rgba(107, 31, 74, 0.22) 0 2px, transparent 2px 9px);
+}
+
+.past_best_before > .face:not(.swapFace) {
+  border-style: dashed;
+}
+
+.past_use_by {
+  --line: #17181a;
+  --band-ink: #17181a;
+  --band-bg: #ececec;
+  --pattern: repeating-linear-gradient(45deg, rgba(23, 24, 26, 0.2) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(135deg, rgba(23, 24, 26, 0.2) 0 2px, transparent 2px 9px);
+}
+
+.past_use_by > .face:not(.swapFace) {
+  border: 6px double var(--line);
+}
+
+.swapFace.fresh,
+.label .swapFace {
+  --line: #0f5132;
+  --band-ink: #0f5132;
+  --band-bg: #e6f4ec;
+  --pattern: none;
+  border-style: solid;
+}
+
+.swapFace .band {
+  clip-path: none;
+}
+
+.swapFace .code {
+  margin-top: 8px;
+}
+
+/* Footer proof */
+.proof {
+  margin-top: clamp(64px, 10vw, 120px);
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer {
+  margin-top: 12px;
+  display: grid;
+  gap: 4px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 520px) {
+  .dockInner .primary {
+    padding: 0 16px;
+  }
+  .itemName {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label {
+    animation: none;
+  }
+  .face,
+  .swapFace,
+  .calm {
+    transition: opacity 120ms linear, visibility 120ms linear;
+    transition-delay: 0ms;
+    transform: none !important;
+    filter: none !important;
+  }
+  .primary,
+  .secondary,
+  .serviceBtn,
+  .chip2,
+  .trayItem,
+  .copy {
+    transition: none;
+  }
+  .primary:active,
+  .secondary:active,
+  .serviceBtn:active,
+  .chip2:active,
+  .trayItem:active,
+  .copy:active {
+    transform: none;
+  }
+}

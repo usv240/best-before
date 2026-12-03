@@ -1,9 +1,28 @@
+import Fridge from "../components/Fridge";
+import s from "../components/fridge.module.css";
+
 export default function Home() {
   return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: "48px 24px", maxWidth: 720, margin: "0 auto" }}>
-      <h1>Best Before</h1>
-      <p>Every AWS version has a best-before date. Open your cloud fridge before dinner.</p>
-      <p>The fridge is being stocked. Back in a few minutes.</p>
+    <main className={s.page}>
+      <header className={s.hero}>
+        <h1 className={s.title}>Best Before</h1>
+        <p className={s.hook}>
+          Every AWS version has a best-before date. Open your cloud fridge, see what is past its best and what it costs, and
+          clean it before dinner.
+        </p>
+        <p className={s.lead}>
+          Since Dec 2, 2026, every Amazon EKS cluster still on Kubernetes 1.34 pays <strong>$0.60 an hour</strong> for its
+          control plane instead of $0.10: about <strong>$365 a month extra</strong> per cluster.
+        </p>
+        <p className={s.leadNote}>6x the control plane fee: $0.60 vs $0.10 per cluster-hour.</p>
+      </header>
+
+      <Fridge />
+
+      <footer className={s.footer}>
+        <p>The database decides every date. Every label links to AWS&apos;s own page.</p>
+        <p>Built at the AWS re:Invent 2026 Builder Loft on AWS Amplify.</p>
+      </footer>
     </main>
   );
 }

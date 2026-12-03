@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Best Before: open your cloud fridge before dinner
 
-## Getting Started
+Every AWS version has a best-before date. Open your cloud fridge, see what is past its best and what it costs, and clean it before dinner.
 
-First, run the development server:
+**Live app:** [LIVE URL]
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## The numbers
+
+- Since Dec 2, 2026, every Amazon EKS cluster still on Kubernetes 1.34 pays $0.60 an hour for its control plane instead of $0.10: about $365 a month extra per cluster, and it cannot be turned off.
+- About $292 a month extra for one Postgres 13 database in Extended Support (Multi-AZ db.r5.large, us-east-1, year 1 rate).
+- 106 lifecycle dates for 9 AWS services, each from an official AWS page, checked Dec 2, 2026.
+- 19% of Kubernetes hosts run on extended support (Datadog, Nov 2025, across AWS, Google and Azure).
+- In services written in a language with an end-of-life version, 50% have an exploitable vulnerability, vs 37% (Datadog 2026).
+
+## What it is
+
+Food labels have two dates, and so does AWS. **Best before** is the end of standard support or deprecation. **Use by** is when updates are blocked or extended support ends. Best Before turns each thing you run (a Lambda runtime, a database engine, a Kubernetes version, an AI model, a server image) into a food label with both dates, the state in words, what happens next in plain English, the monthly cost of waiting, the exact fix, and a link to the AWS page the date came from. No AWS account needed.
+
+## How to use it
+
+1. Open the live app on your phone or laptop.
+2. Tap what you run on each shelf, or tap "A typical stack" (python3.10, Postgres 13, EKS 1.34, Amazon Linux 2).
+3. Read your fridge: the summary line shows how many items are past their best and the monthly cost, and each label gives one CLI command and one CloudFormation line to fix it.
+
+## How it works
+
+Every date, state and dollar is decided inside AWS Amplify, never in browser code.
+
+```mermaid
+flowchart LR
+  A[Phone] --> B[Amplify Hosting: Next.js]
+  B --> C[Route handler /api/fridge]
+  C --> D[Amplify data API]
+  D --> E[Postgres functions label_for / check_fridge]
+  E --> F[(facts table with source URLs)]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| AWS Amplify feature | What it does in Best Before |
+| --- | --- |
+| Amplify Hosting | Serves the Next.js app and its route handlers, preview then production |
+| Managed Postgres | Holds the 106 sourced facts: both dates, consequence, fix, monthly cost, assumptions, source URL and checked date |
+| Data API calling Postgres functions `label_for` and `check_fridge` | Decide every state (fresh, use soon, past best before, past use by), days left and dollar for the whole fridge in one call |
+| Guest (anon) role with row-level security | Anyone can try it with no sign-in, and nobody can change the facts. Fridge checks are counted by a security definer function, so guests never write to a table |
+| Preview and production environments, one-step rollback | Every change lands on preview first, then production. Rollback measured at 5 s in practice |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Schema and functions: [`migrations/20261203000805_fridge_schema.sql`](migrations/20261203000805_fridge_schema.sql).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How the facts stay correct
 
-## Learn More
+- Every row in `facts` carries a `source_url` pointing to an official AWS page and a `checked` date (Dec 2, 2026).
+- Every label shows that link and "checked Dec 2, 2026", and every dollar figure shows its assumptions.
+- Why it matters: trackers that copy dates drift. cfn-lint issue #4888 lists earlier block dates than AWS's page for 18 runtimes, and a third-party tracker shows Feb and Mar 2027 for python3.10 while AWS's page says Jul 29 and Aug 31, 2027. Every date here links to AWS's own page.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy it yourself
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+You need the AWS CLI with Amplify Gen 3 and Node.js. Pass `--region` on every command.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# 1. Create the Amplify app (detects Next.js)
+aws amplifygen3 create --name best-before --region us-west-2 --yes
 
-## Deploy on Vercel
+# 2. Add the backend (managed Postgres, guest role, data API)
+aws amplifygen3 local backend add --region us-west-2
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# 3. Deploy to preview (creates the database and applies migrations)
+aws amplifygen3 deploy --yes --region us-west-2
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# 4. Deploy to production
+aws amplifygen3 deploy -e production --yes --region us-west-2
+```
+
+At runtime Amplify injects `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY`. Route handlers call `POST {URL}/rest/rpc/check_fridge` with the `apikey` header.
+
+To run locally: `npm install`, then `npm run dev`.
+
+## Reuse this pattern
+
+"A label from official dates" fits any vendor, runtime, certificate or contract:
+
+1. One table where every row has both dates, the consequence, the fix, the cost, a source URL and a checked date.
+2. One Postgres function that turns an item and a day into a state, a countdown and a cost.
+3. A guest role that can read the table and call the function, and nothing else.
+
+Adding a version is one row in a migration.
+
+## References
+
+- [Amazon EKS pricing](https://aws.amazon.com/eks/pricing/)
+- [Amazon EKS Kubernetes versions](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)
+- [Amazon RDS for PostgreSQL pricing (Extended Support)](https://aws.amazon.com/rds/postgresql/pricing/)
+- [Amazon RDS Extended Support charges](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-charges.html)
+- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+- [Datadog: A 2025 look at real-world Kubernetes adoption](https://securitylabs.datadoghq.com/articles/a-2025-look-at-real-world-kubernetes-adoption/)
+- [Datadog: State of DevSecOps 2026](https://www.datadoghq.com/state-of-devsecops/)
+- [cfn-lint issue #4888](https://github.com/aws-cloudformation/cfn-lint/issues/4888)
+- [aws/aws-cdk issue #29312](https://github.com/aws/aws-cdk/issues/29312)
+- [awslabs/aws-service-eol-data](https://github.com/awslabs/aws-service-eol-data)
+
+Built during the session at the AWS re:Invent 2026 Builder Loft with parallel Claude Code agents.
