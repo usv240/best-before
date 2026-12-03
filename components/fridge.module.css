@@ -754,3 +754,72 @@
     transform: none;
   }
 }
+
+/* Built and shipped on AWS Amplify */
+.amplify {
+  padding-top: clamp(48px, 8vw, 96px);
+  padding-bottom: clamp(32px, 6vw, 56px);
+}
+
+.amplifyList {
+  list-style: none;
+  margin-top: 24px;
+  display: grid;
+  gap: 2px;
+  background: var(--shelf);
+  border-top: 6px solid var(--accent);
+}
+
+.amplifyRow {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 15rem);
+  gap: 8px 24px;
+  padding: 18px 20px;
+  background: var(--surface);
+  align-items: baseline;
+}
+
+.amplifyWhat {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.amplifyHow {
+  color: var(--ink);
+}
+
+.amplifyHow code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+  background: var(--shelf);
+  padding: 1px 5px;
+}
+
+.amplifyWhy {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.amplifyWhy span {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.amplifyNote {
+  margin-top: 24px;
+  max-width: 60ch;
+  padding: 18px 20px;
+  background: var(--surface);
+  border-left: 6px solid var(--accent);
+}
+
+@media (max-width: 760px) {
+  .amplifyRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
