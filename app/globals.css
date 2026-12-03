@@ -53,3 +53,9 @@ button {
 ::selection {
   background: var(--accent-soft);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

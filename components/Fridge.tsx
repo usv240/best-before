@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FridgeResult, Picked, Shelf, Stats } from "../lib/types";
 import { fmtUsd, plural, STATE_RANK, toNumber } from "../lib/format";
 import Label from "./Label";
+import StateIcon from "./StateIcon";
 import s from "./fridge.module.css";
 
 const MAX_ITEMS = 20;
@@ -156,7 +157,7 @@ export default function Fridge() {
 
   return (
     <>
-      <section className={s.pick} aria-labelledby="pick-title">
+      <section id="pick" className={s.pick} aria-labelledby="pick-title">
         <div className={s.pickHead}>
           <h2 id="pick-title" className={s.h2}>
             What is in your fridge?
@@ -277,7 +278,16 @@ export default function Fridge() {
         )}
       </div>
 
-      <section ref={resultsRef} className={s.results} aria-labelledby="fridge-title" hidden={!result}>
+      <section ref={resultsRef} className={s.results} aria-labelledby="fridge-title" hidden={!result && !loading} aria-busy={loading}>
+        {loading && !result && (
+          <>
+            <h2 className={s.h2}>Opening your fridge</h2>
+            <ul className={s.skeleton} aria-label="Loading labels">
+              <li className={s.skelCard} />
+              <li className={s.skelCard} />
+            </ul>
+          </>
+        )}
         {result && (
           <>
             <h2 id="fridge-title" className={s.h2}>
@@ -302,6 +312,9 @@ export default function Fridge() {
             </div>
             {cleaned && (
               <div ref={calmRef} tabIndex={-1} className={s.calm} role="status">
+                <div className={s.calmIcon}>
+                  <StateIcon state="fresh" size={32} />
+                </div>
                 <p className={s.calmTitle}>Fresh. Enjoy your dinner.</p>
                 <p>
                   Every item now shows its fresh swap. The fixes are on each label: run them in your own account when you
