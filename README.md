@@ -83,6 +83,10 @@ To run locally: `npm install`, then `npm run dev`.
 
 Adding a version is one row in a migration.
 
+## Next
+
+Support every AWS service that has versions (today: 11 services and 100 sourced dates), refresh the facts nightly from awslabs/aws-service-eol-data, and export your fridge's dates to a calendar.
+
 ## References
 
 - [Amazon EKS pricing](https://aws.amazon.com/eks/pricing/)
