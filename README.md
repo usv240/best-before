@@ -1,10 +1,12 @@
 # Best Before: open your cloud fridge before dinner
 
-**Demo video (61 s):** https://youtu.be/usSmzPyj7E4 | **Live:** https://best-before.amplify.app
-
 Every AWS version has a best-before date. Open your cloud fridge, see what is past its best and what it costs, and clean it before dinner.
 
-**Live app:** https://best-before.amplify.app
+**Live app:** https://best-before.amplify.app | **Demo video (61 s):** https://youtu.be/usSmzPyj7E4 | Built and shipped on **AWS Amplify** at the AWS re:Invent 2026 Builder Loft ("Ship It Before Dinner").
+
+| The fridge | One label | Cleaned |
+| --- | --- | --- |
+| ![Live fridge: 4 items past their best, $657 a month to save](docs/2-fridge.png) | ![A label: best before, use by, cost of waiting and the exact fix](docs/3-label.png) | ![Clean my fridge: fresh](docs/4-fresh.png) |
 
 ## The numbers
 
@@ -18,6 +20,8 @@ Every AWS version has a best-before date. Open your cloud fridge, see what is pa
 
 Food labels have two dates, and so does AWS. **Best before** is the end of standard support or deprecation. **Use by** is when updates are blocked or extended support ends. Best Before turns each thing you run (a Lambda runtime, a database engine, a Kubernetes version, an AI model, a server image) into a food label with both dates, the state in words, what happens next in plain English, the monthly cost of waiting, the exact fix, and a link to the AWS page the date came from. No AWS account needed.
 
+It covers 11 AWS services today: AWS Lambda, Amazon RDS for PostgreSQL, Amazon RDS for MySQL, Amazon Aurora PostgreSQL, Amazon Aurora MySQL, Amazon EKS, Amazon Bedrock, Amazon Linux, Amazon ElastiCache, Amazon OpenSearch Service and AWS Elastic Beanstalk. The pattern extends to every AWS service that has versions.
+
 ## How to use it
 
 1. Open the live app on your phone or laptop.
@@ -30,11 +34,11 @@ Every date, state and dollar is decided inside AWS Amplify, never in browser cod
 
 ```mermaid
 flowchart LR
-  A[Phone] --> B[Amplify Hosting: Next.js]
-  B --> C[Route handler /api/fridge]
-  C --> D[Amplify data API]
-  D --> E[Postgres functions label_for / check_fridge]
-  E --> F[(facts table with source URLs)]
+  U[You, on a phone or laptop] --> H[Amplify Hosting<br/>Next.js page]
+  H --> R[Route handlers<br/>/api/catalog, /api/fridge, /api/stats]
+  R --> D[Amplify data API<br/>guest role, row-level security]
+  D --> P[Postgres functions<br/>label_for, check_fridge]
+  P --> F[(facts table<br/>100 dates, each with an AWS source link)]
 ```
 
 | AWS Amplify feature | What it does in Best Before |
@@ -73,7 +77,28 @@ aws amplifygen3 deploy -e production --yes --region us-west-2
 
 At runtime Amplify injects `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY`. Route handlers call `POST {URL}/rest/rpc/check_fridge` with the `apikey` header.
 
-To run locally: `npm install`, then `npm run dev`.
+To run locally with a local backend (needs Docker): `npm install`, then `aws amplifygen3 local run`. Plain `npm run dev` without a backend shows a friendly "fridge is not connected yet" message.
+
+## Test it
+
+On the live app (https://best-before.amplify.app):
+
+1. Tap **A typical stack**, then **Open the fridge**. Expect: "4 items past their best. $657 a month to save." with four labels: Python 3.10 (best before Oct 31, 2026; use by Aug 31, 2027), PostgreSQL 13 ($292 a month), Kubernetes 1.34 ($365 a month), Amazon Linux 2.
+2. Open a label's source link: it goes to the AWS page the date came from.
+3. Tap **Clean my fridge**: each item shows its fresh replacement and fix, then "Fresh. Enjoy your dinner."
+4. Try a fresh version, for example Python 3.13: it shows Fresh with no cost.
+
+From a terminal:
+
+```bash
+curl https://best-before.amplify.app/api/stats
+# {"facts":100,"services":11,...}
+
+curl -X POST https://best-before.amplify.app/api/fridge \
+  -H "content-type: application/json" \
+  -d '{"items":[{"service":"Amazon EKS","item":"1.34"}]}'
+# past_their_best: 1, monthly_cost_usd: 365
+```
 
 ## Reuse this pattern
 
