@@ -2,13 +2,13 @@
 
 Every AWS version has a best-before date. Open your cloud fridge, see what is past its best and what it costs, and clean it before dinner.
 
-**Live app:** [LIVE URL]
+**Live app:** https://best-before.amplify.app
 
 ## The numbers
 
 - Since Dec 2, 2026, every Amazon EKS cluster still on Kubernetes 1.34 pays $0.60 an hour for its control plane instead of $0.10: about $365 a month extra per cluster, and it cannot be turned off.
 - About $292 a month extra for one Postgres 13 database in Extended Support (Multi-AZ db.r5.large, us-east-1, year 1 rate).
-- 106 lifecycle dates for 9 AWS services, each from an official AWS page, checked Dec 2, 2026.
+- 100 lifecycle dates for 11 AWS services, each from an official AWS page, checked Dec 2, 2026.
 - 19% of Kubernetes hosts run on extended support (Datadog, Nov 2025, across AWS, Google and Azure).
 - In services written in a language with an end-of-life version, 50% have an exploitable vulnerability, vs 37% (Datadog 2026).
 
@@ -38,7 +38,7 @@ flowchart LR
 | AWS Amplify feature | What it does in Best Before |
 | --- | --- |
 | Amplify Hosting | Serves the Next.js app and its route handlers, preview then production |
-| Managed Postgres | Holds the 106 sourced facts: both dates, consequence, fix, monthly cost, assumptions, source URL and checked date |
+| Managed Postgres | Holds the 100 sourced facts: both dates, consequence, fix, monthly cost, assumptions, source URL and checked date |
 | Data API calling Postgres functions `label_for` and `check_fridge` | Decide every state (fresh, use soon, past best before, past use by), days left and dollar for the whole fridge in one call |
 | Guest (anon) role with row-level security | Anyone can try it with no sign-in, and nobody can change the facts. Fridge checks are counted by a security definer function, so guests never write to a table |
 | Preview and production environments, one-step rollback | Every change lands on preview first, then production. Rollback measured at 5 s in practice |
